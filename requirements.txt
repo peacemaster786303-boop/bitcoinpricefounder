@@ -1,0 +1,4 @@
+requests library of python you can get by 
+
+//bash :
+    pip install requests
