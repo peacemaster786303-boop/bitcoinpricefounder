@@ -3,17 +3,18 @@ import sys
 
 try :
     n = sys.argv[1]
+    n = int(n)
     n = float(n)
     if n <1 :
         print("number of bitcoins is Invalid . ")
         sys.exit()
-except (IndexError,ValueError) :
+except (IndexError,ValueError,KeyError) :
     print("you are entring data wrong ! try as 'python { filename.py } {number of coins in ints} {Your api key if you have }'")
     sys.exit()
 try :
     apikey = sys.argv[2]
 
-except (IndexError,ValueError) :
+except (IndexError,ValueError,KeyError) :
     print("you are entring data wrong ! try as 'python { filename.py } {number of coins in ints} {Your api key if you have }'")
     sys.exit()
 try :
@@ -24,8 +25,9 @@ try :
     fc = rates[cuu]
 
 
-except (IndexError , ValueError):
+except (IndexError , ValueError,KeyError):
     print("Enter a valid Currency !")
+    sys.exit()
 
 try :
 
@@ -45,7 +47,7 @@ try :
         print("................................................................\n\n")
     else :
         print("................................................................\n\n")
-        print(f"updated rate for {n} bitcoins is ${pusd:,.4f} {cuu}")
+        print(f"updated rate for {n} bitcoins is {ff:,.4f} {cuu}")
         print("................................................................\n\n")
 except requests.RequestException as status :
     print(f"it looks like server is down or your connection is down , the response status code is {status}")
